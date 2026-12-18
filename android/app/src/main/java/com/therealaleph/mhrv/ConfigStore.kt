@@ -171,7 +171,7 @@ data class MhrvConfig(
      * Implementation note (this used to be buggy): never use the chained
      * `substringBefore(delim, missingDelimiterValue)` form passing the
      * original input as the fallback. Example of what that caused:
-     *   "https://.../macros/s/X/exec"
+     *   "https://functions.yandexcloud.net/$it"
      *     .substringAfter("/macros/s/", s)  -> "X/exec"
      *     .substringBefore("/", s)          -> "X"
      *     .substringBefore("?", s)          -> FALLBACK fires because
@@ -185,7 +185,7 @@ data class MhrvConfig(
     private fun extractId(input: String): String {
         var s = input.trim()
         if (s.isEmpty()) return s
-        val marker = "/macros/s/"
+        val marker = "https://functions.yandexcloud.net/"
         val i = s.indexOf(marker)
         if (i >= 0) s = s.substring(i + marker.length)
         // Strip /exec or /dev suffix (or any path after the ID).
@@ -325,7 +325,7 @@ object ConfigStore {
             Mode.FULL -> "full"
         })
         val ids = cfg.appsScriptUrls.mapNotNull { url ->
-            val marker = "/macros/s/"
+            val marker = "https://functions.yandexcloud.net/"
             val i = url.indexOf(marker)
             if (i >= 0) {
                 var s = url.substring(i + marker.length)
@@ -424,7 +424,7 @@ object ConfigStore {
         val ids = obj.optJSONArray("script_ids")?.let { arr ->
             buildList { for (i in 0 until arr.length()) add(arr.optString(i)) }
         }?.filter { it.isNotBlank() }.orEmpty()
-        val urls = ids.map { "https://yandexcloud.net" }
+        val urls = ids.map { "https://functions.yandexcloud.net/$it" }
         val sni = obj.optJSONArray("sni_hosts")?.let { arr ->
             buildList { for (i in 0 until arr.length()) add(arr.optString(i)) }
         }?.filter { it.isNotBlank() }.orEmpty()

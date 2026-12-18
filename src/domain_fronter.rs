@@ -624,7 +624,7 @@ impl DomainFronter {
                 config.sni_hosts.as_deref().unwrap_or(&[]),
             ),
             sni_idx: AtomicUsize::new(0),
-            http_host: "script.google.com",
+            http_host: "functions.yandexcloud.net",
             auth_key: config.auth_key.clone(),
             parallel_relay: config.parallel_relay as usize,
             normalize_x_graphql: config.normalize_x_graphql,
@@ -2806,7 +2806,7 @@ impl DomainFronter {
         payload: Bytes,
     ) -> Result<Vec<u8>, FronterError> {
         // payload already built by the caller; path derived from script_id.
-        let path = format!("/macros/s/{}/exec", script_id);
+        let path = format!("/{}", script_id);
 
         // h2 fast path: one shared TCP/TLS connection multiplexes all
         // streams.
@@ -3106,7 +3106,7 @@ impl DomainFronter {
         payload: Bytes,
     ) -> Result<Vec<u8>, FronterError> {
         let script_id = self.next_script_id();
-        let path = format!("/macros/s/{}/exec", script_id);
+        let path = format!("/{}", script_id);
 
         // h2 fast path. The exit-node outer call is always POST and
         // carries the inner relay payload — replaying on h1 after the
@@ -3297,7 +3297,7 @@ impl DomainFronter {
         let payload: Bytes =
             Bytes::from(self.build_tunnel_payload(op, host, port, sid, data)?);
         let script_id = self.next_script_id();
-        let path = format!("/macros/s/{}/exec", script_id);
+        let path = format!("/{}", script_id);
 
         // Skip h2 for tunnel ops — same rationale as tunnel_batch_request_to
         // (PR #1040): tunnel ops are already single HTTP requests, h2
@@ -3477,7 +3477,7 @@ impl DomainFronter {
         }
         let payload: Bytes = Bytes::from(serde_json::to_vec(&Value::Object(map))?);
 
-        let path = format!("/macros/s/{}/exec", script_id);
+        let path = format!("/{}", script_id);
 
         // Skip h2 for tunnel batches. Batched ops are already coalesced
         // into one HTTP request so h2 multiplexing adds no benefit.

@@ -31,7 +31,7 @@ object NetworkDetect {
      *
      * BLOCKING — call from a background coroutine (Dispatchers.IO).
      */
-    fun resolveGoogleIp(hostname: String = "www.google.com"): String? {
+    fun resolveGoogleIp(hostname: String = "functions.yandexcloud.net"): String? {
         return try {
             InetAddress.getAllByName(hostname)
                 .filterIsInstance<Inet4Address>()

@@ -308,7 +308,7 @@ fun HomeScreen(
                             if (updated.frontDomain.isBlank() ||
                                 updated.frontDomain.parseAsIpOrNull() != null
                             ) {
-                                updated = updated.copy(frontDomain = "www.google.com")
+                                updated = updated.copy(frontDomain = "functions.yandexcloud.net")
                             }
                             if (updated !== cfg) persist(updated)
                             onStart()
@@ -422,7 +422,7 @@ fun HomeScreen(
                             if (updated.frontDomain.isBlank() ||
                                 updated.frontDomain.parseAsIpOrNull() != null
                             ) {
-                                updated = updated.copy(frontDomain = "www.google.com")
+                                updated = updated.copy(frontDomain = "functions.yandexcloud.net")
                             }
                             // Captured up-front so the lambda has access
                             // to the format-string resources via context
@@ -1138,7 +1138,7 @@ private fun summarizeUpdateCheck(json: String?): String {
  * Intentionally strict: must be a valid literal AND must not contain a
  * letter anywhere. Plain `InetAddress.getByName(...)` would succeed for
  * hostnames too (it'd do a DNS lookup and return an IP), which would
- * false-positive every normal value like "www.google.com".
+ * false-positive every normal value like "functions.yandexcloud.net".
  */
 private fun String.parseAsIpOrNull(): java.net.InetAddress? {
     val s = trim()

@@ -88,7 +88,7 @@ data class MhrvConfig(
     val appsScriptUrls: List<String> = emptyList(),
     val authKey: String = "",
 
-    val frontDomain: String = "www.google.com",
+    val frontDomain: String = "functions.yandexcloud.net",
     /** Rotation pool of SNI hostnames; empty means "let Rust auto-expand". */
     val sniHosts: List<String> = emptyList(),
     val googleIp: String = "142.251.36.68",
@@ -424,7 +424,7 @@ object ConfigStore {
         val ids = obj.optJSONArray("script_ids")?.let { arr ->
             buildList { for (i in 0 until arr.length()) add(arr.optString(i)) }
         }?.filter { it.isNotBlank() }.orEmpty()
-        val urls = ids.map { "https://script.google.com/macros/s/$it/exec" }
+        val urls = ids.map { "https://yandexcloud.net" }
         val sni = obj.optJSONArray("sni_hosts")?.let { arr ->
             buildList { for (i in 0 until arr.length()) add(arr.optString(i)) }
         }?.filter { it.isNotBlank() }.orEmpty()
@@ -443,7 +443,7 @@ object ConfigStore {
             socks5Port = obj.optInt("socks5_port", 1081).takeIf { it > 0 },
             appsScriptUrls = urls,
             authKey = obj.optString("auth_key", ""),
-            frontDomain = obj.optString("front_domain", "www.google.com"),
+            frontDomain = obj.optString("front_domain", "functions.yandexcloud.net"),
             sniHosts = sni,
             googleIp = obj.optString("google_ip", "142.251.36.68"),
             verifySsl = obj.optBoolean("verify_ssl", true),
@@ -491,7 +491,7 @@ object ConfigStore {
  * user's sniHosts empty and let Rust auto-expand.
  */
 val DEFAULT_SNI_POOL: List<String> = listOf(
-    "www.google.com",
+    "functions.yandexcloud.net",
     "mail.google.com",
     "drive.google.com",
     "docs.google.com",
